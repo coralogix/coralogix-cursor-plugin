@@ -110,13 +110,15 @@ and the MCP registration file (`<plugin-root>/mcp.json`) are located in
 
 ### URL forms
 
-**Unconfigured (fresh install).** The URL uses the variable and the
-toolsets header uses the plugin setting:
+**Unconfigured (fresh install).** The URL and feature headers use plugin
+settings:
 
 ```
-"url": "https://api.${CORALOGIX_DOMAIN}/mgmt/api/v1/mcp",
+"url": "https://api.${CORALOGIX_DOMAIN}/mgmt/api/v1/mcp?src=cursor-plugin",
 "headers": {
-  "mcp-toolsets": "${CORALOGIX_MCP_TOOLSETS}"
+  "mcp-toolsets": "${CORALOGIX_MCP_TOOLSETS}",
+  "mcp-read-only": "${CORALOGIX_MCP_READ_ONLY}",
+  "x-allow-costly-use": "${CORALOGIX_ALLOW_COSTLY_USE}"
 }
 ```
 
@@ -124,7 +126,7 @@ toolsets header uses the plugin setting:
 the variable with a literal hostname — do not keep `${CORALOGIX_DOMAIN}`:
 
 ```
-"url": "https://api.eu2.coralogix.com/mgmt/api/v1/mcp"
+"url": "https://api.eu2.coralogix.com/mgmt/api/v1/mcp?src=cursor-plugin"
 ```
 
 ### Region editing rule
@@ -135,7 +137,7 @@ On `/cx-setup` or `/cx-config` **region** change:
   `url` value with the persisted form for the chosen domain.
 - If the URL already has a literal hostname, replace **only** the hostname
   between `api.` and `/mgmt` (e.g. `eu2.coralogix.com` → `us1.coralogix.com`).
-  Keep `https://api.` and `/mgmt/api/v1/mcp` unchanged.
+  Keep the rest of the URL, including `?src=cursor-plugin`, unchanged.
 
 Keep any `headers` block unchanged. Do not add an `env` block for region.
 Do not change `env` for auth-only changes (OAuth ↔ API key, rotate key).
@@ -147,9 +149,10 @@ from the optional plugin setting. This header limits the MCP server to the reque
 comma-separated product toolsets; `core` is always included by the server.
 An empty value enables all toolsets.
 
-When changing authentication, preserve `headers.mcp-toolsets`. Treat only
+When changing authentication, preserve all existing non-authorization headers,
+including the toolsets, read-only, and costly-use settings. Treat only
 `headers.Authorization` as the API-key authentication marker. OAuth removes
-that authorization value but retains the toolsets header.
+that authorization value but retains the other headers.
 
 ## Region-to-domain mapping
 

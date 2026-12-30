@@ -41,6 +41,20 @@
         "title": "Coralogix MCP Toolsets",
         "description": "Optional comma-separated toolsets to enable. Leave empty to load all tools. See [Choosing toolsets](https://coralogix.com/docs/user-guides/mcp-server/setup/#choosing-toolsets) for available toolsets.",
         "default": ""
+      },
+      "CORALOGIX_MCP_READ_ONLY": {
+        "type": "string",
+        "title": "Read-only MCP mode",
+        "description": "Expose only read-only MCP tools. This is a client-side safeguard, not access control; it also blocks Olly's ask tool.",
+        "enum": ["false", "true"],
+        "default": "false"
+      },
+      "CORALOGIX_ALLOW_COSTLY_USE": {
+        "type": "string",
+        "title": "Enable Olly tools",
+        "description": "Enable Olly MCP tools and its skill, which consume Coralogix AI units. Read-only mode still blocks Olly's ask tool.",
+        "enum": ["false", "true"],
+        "default": "false"
       }
     },
     "required": [

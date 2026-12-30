@@ -65,11 +65,11 @@ Edit `<plugin-root>/mcp.json` using the shapes and rules in
 - **Region change** — follow the region editing rule in `mcp-settings.md`.
 - **Switch to API key** — write the API key shape from the
   "Registration file shapes" section, keeping the existing domain and
-  toolsets header and substituting the pasted key for `<CORALOGIX_API_KEY>`.
+  all non-authorization headers and substituting the pasted key for `<CORALOGIX_API_KEY>`.
 - **Replace API key** — keep the existing API key shape and domain;
   only substitute the pasted key for the current `Bearer` value.
 - **Switch to OAuth** — remove only the `Authorization` header, keeping
-  the existing domain and toolsets header.
+  the existing domain and all other headers.
 
 Only touch the `Coralogix` entry; do not modify other servers.
 
@@ -97,16 +97,18 @@ Only ever modify the `Coralogix` entry.
 ### OAuth (default)
 
 No `Authorization` header. Cursor handles the browser login flow on first
-connection; no credentials are stored in the file. Keep the `mcp-toolsets`
-header unchanged.
+connection; no credentials are stored in the file. Keep all existing
+non-authorization headers unchanged.
 
 ```json
 {
   "mcpServers": {
     "Coralogix": {
-      "url": "https://api.<domain>/mgmt/api/v1/mcp",
+      "url": "https://api.<domain>/mgmt/api/v1/mcp?src=cursor-plugin",
       "headers": {
-        "mcp-toolsets": "${CORALOGIX_MCP_TOOLSETS}"
+        "mcp-toolsets": "${CORALOGIX_MCP_TOOLSETS}",
+        "mcp-read-only": "${CORALOGIX_MCP_READ_ONLY}",
+        "x-allow-costly-use": "${CORALOGIX_ALLOW_COSTLY_USE}"
       }
     }
   }
@@ -116,7 +118,7 @@ header unchanged.
 ### API key (Bearer)
 
 `headers` block with an `Authorization: Bearer …` value and the existing
-`mcp-toolsets` value. Substitute the
+non-authorization headers. Substitute the
 pasted key for `<CORALOGIX_API_KEY>` — write it straight into the file
 and never echo, summarize, or confirm the value back. Do **not** use
 `${CORALOGIX_API_KEY:-}` with an empty default; that silently sends an
@@ -126,9 +128,11 @@ empty bearer when the env var is unset.
 {
   "mcpServers": {
     "Coralogix": {
-      "url": "https://api.<domain>/mgmt/api/v1/mcp",
+      "url": "https://api.<domain>/mgmt/api/v1/mcp?src=cursor-plugin",
       "headers": {
         "mcp-toolsets": "${CORALOGIX_MCP_TOOLSETS}",
+        "mcp-read-only": "${CORALOGIX_MCP_READ_ONLY}",
+        "x-allow-costly-use": "${CORALOGIX_ALLOW_COSTLY_USE}",
         "Authorization": "Bearer <CORALOGIX_API_KEY>"
       }
     }
@@ -137,5 +141,5 @@ empty bearer when the env var is unset.
 ```
 
 To switch from OAuth to API key, add the `Authorization` header. To switch
-back, delete only the `Authorization` header. The domain and `mcp-toolsets`
-header stay unchanged unless the user is also changing region.
+back, delete only the `Authorization` header. Preserve all other headers
+and leave the domain unchanged unless the user is also changing region.
