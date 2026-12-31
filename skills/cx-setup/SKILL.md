@@ -63,7 +63,7 @@ Follow these steps in order:
 
 2. **Apply the change.** Follow the region editing rule in `mcp-settings.md`:
    replace the URL so it uses the literal hostname for the resolved domain
-   (example: `https://api.eu2.coralogix.com/mgmt/api/v1/mcp`). Remove
+   (example: `https://api.eu2.coralogix.com/mgmt/api/v1/mcp?src=cursor-plugin`). Remove
    `${CORALOGIX_DOMAIN}` from the URL.
 
 3. **Tell the user** that the Coralogix MCP server has been initialized and to follow these steps:

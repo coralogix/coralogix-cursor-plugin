@@ -31,7 +31,7 @@ You typically authenticate in one of two ways:
 | **OAuth (recommended)** | Browser login to Coralogix and authorize the MCP client. Cursor uses OAuth 2.1 / OIDC ([details](https://coralogix.com/docs/user-guides/mcp-server/oauth/)). |
 | **API key** | Personal [Coralogix API key](https://coralogix.com/docs/user-guides/account-management/api-keys/api-keys/) sent as `Authorization: Bearer …`. Choose it during `/cx-setup`, or run `/cx-config` to add or rotate one. Permissions follow that key ([permissions](https://coralogix.com/docs/user-guides/mcp-server/permissions/)). |
 
-The MCP URL follows the pattern `https://api.<your-domain>/mgmt/api/v1/mcp`. The `/cx-setup` skill writes the right URL into the plugin's `mcp.json` based on your region choice:
+The MCP URL follows the pattern `https://api.<your-domain>/mgmt/api/v1/mcp?src=cursor-plugin`. The `/cx-setup` skill writes the right URL into the plugin's `mcp.json` based on your region choice:
 
 | Domain | Region | Cloud |
 |--------|--------|-------|
@@ -71,6 +71,12 @@ into Cursor. Leave it empty (the default) to load all tools, or enter a
 comma-separated list of toolsets. See the
 [Coralogix MCP tool catalog](https://coralogix.com/docs/user-guides/mcp-server/tools/catalog/)
 for the current available tools and product areas.
+
+The **Read-only MCP mode** setting limits tools to read-only operations. It is
+off by default and is a client-side safeguard, not access control; permissions
+still depend on your credentials. The **Enable Olly tools** setting enables
+Olly tools and its skill, which consume Coralogix AI units; it is also off by
+default. Read-only mode blocks `olly_ask` even when Olly is enabled.
 
 ## Skills shipped with the plugin
 
